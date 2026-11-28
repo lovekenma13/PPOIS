@@ -1,0 +1,267 @@
+\doxysection{Vector Class Reference}
+\hypertarget{class_vector}{}\label{class_vector}\index{Vector@{Vector}}
+
+
+Вектор в трёхмерном пространстве, заданный координатами концов.  
+
+
+
+
+{\ttfamily \+\#include $<$Vector.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}} ()=default
+\begin{DoxyCompactList}\small\item\em Создаёт нулевой вектор с началом и концом в начале координат. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector_ab8f8046b329c6393827d6f28f9d1e7a1}{Vector}} (const \doxymbox{\hyperlink{struct_point3_d}{Point3D}} \&start, const \doxymbox{\hyperlink{struct_point3_d}{Point3D}} \&end)
+\begin{DoxyCompactList}\small\item\em Создаёт вектор по координатам концов. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector_af7c03b4a2ef0871e5dd70cf4920bddfc}{Vector}} (const \doxymbox{\hyperlink{class_vector}{Vector}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Конструктор копирования. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& \doxymbox{\hyperlink{class_vector_a71fb463d970546220240104bacddd191}{operator=}} (const \doxymbox{\hyperlink{class_vector}{Vector}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Присваивание копированием. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector_a0913d42f0305c41918cbd85d0ca34046}{\texorpdfstring{$\sim$}{\string~}\+Vector}} ()=default
+\begin{DoxyCompactList}\small\item\em Деструктор (динамических ресурсов нет). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_point3_d}{Point3D}} \doxymbox{\hyperlink{class_vector_a3a9d3194eebe2ec6e1b49750e33b505e}{get\+Start}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает координаты начала вектора. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_point3_d}{Point3D}} \doxymbox{\hyperlink{class_vector_afc40fff7f58609ccf7ecf2861ab4ed97}{get\+End}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает координаты конца вектора. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_point3_d}{Point3D}} \doxymbox{\hyperlink{class_vector_a08f4588449785d7eb5917ce785088554}{displacement}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает компоненты вектора (конец минус начало). \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{class_vector_ac724fdb52264b4933447b88132eb08ab}{length}} () const
+\begin{DoxyCompactList}\small\item\em Вычисляет длину вектора. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{class_vector_ae23a9afc7e19f5ed1cfa29c5f7f1a54e}{cosine\+Between}} (const \doxymbox{\hyperlink{class_vector}{Vector}} \&other) const
+\begin{DoxyCompactList}\small\item\em Вычисляет косинус угла между векторами. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& \doxymbox{\hyperlink{class_vector_acbcb1ffd04d881d2d9d693193787e556}{operator+=}} (const \doxymbox{\hyperlink{class_vector}{Vector}} \&other)
+\begin{DoxyCompactList}\small\item\em Прибавляет вектор {\ttfamily other} (сложение компонент). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& \doxymbox{\hyperlink{class_vector_a1b5f826d645256ea206622da31190307}{operator-\/=}} (const \doxymbox{\hyperlink{class_vector}{Vector}} \&other)
+\begin{DoxyCompactList}\small\item\em Вычитает вектор {\ttfamily other} (вычитание компонент). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& \doxymbox{\hyperlink{class_vector_a077dafc11ce63eadf4c43b45406f546d}{operator\texorpdfstring{$\ast$}{*}=}} (const \doxymbox{\hyperlink{class_vector}{Vector}} \&other)
+\begin{DoxyCompactList}\small\item\em Заменяет вектор его векторным произведением на {\ttfamily other}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& \doxymbox{\hyperlink{class_vector_ab2245c350bd09a5d191dddc60ba9b165}{operator\texorpdfstring{$\ast$}{*}=}} (double factor)
+\begin{DoxyCompactList}\small\item\em Умножает вектор на число {\ttfamily factor}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& \doxymbox{\hyperlink{class_vector_a2afc6caf9a4212943a9a764ac0e8da46}{operator/\+=}} (double divisor)
+\begin{DoxyCompactList}\small\item\em Делит вектор на число. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr double \doxymbox{\hyperlink{class_vector_a83df6eff52dacef6312a7774da192a9d}{k\+Epsilon}} = 1e-\/9
+\begin{DoxyCompactList}\small\item\em Допуск, с которым сравниваются вещественные числа. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Вектор в трёхмерном пространстве, заданный координатами концов. 
+
+Все арифметические операции работают с «свободной» частью вектора (разностью конца и начала). Результат всегда откладывается от начала левого операнда, поэтому начало вектора при операциях не меняется.
+
+Класс не владеет динамическими ресурсами, поэтому копирование и освобождение выполняются стандартными средствами (правило нуля). 
+
+\label{class_vector_doc-constructors}
+\Hypertarget{class_vector_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}\index{Vector@{Vector}!Vector@{Vector}}
+\index{Vector@{Vector}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{Vector()}{Vector()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{class_vector_aa7cd5c26e95000b885a8ba842b3ca182} 
+Vector::\+\+Vector (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Создаёт нулевой вектор с началом и концом в начале координат. 
+
+\Hypertarget{class_vector_ab8f8046b329c6393827d6f28f9d1e7a1}\index{Vector@{Vector}!Vector@{Vector}}
+\index{Vector@{Vector}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{Vector()}{Vector()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{class_vector_ab8f8046b329c6393827d6f28f9d1e7a1} 
+Vector::\+\+Vector (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_point3_d}{Point3D}} \&}]{start}{, }\item[{const \doxymbox{\hyperlink{struct_point3_d}{Point3D}} \&}]{end}{}\end{DoxyParamCaption})}
+
+
+
+Создаёт вектор по координатам концов. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em start} & Координаты начала вектора. \\
+\hline
+{\em end} & Координаты конца вектора. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_vector_af7c03b4a2ef0871e5dd70cf4920bddfc}\index{Vector@{Vector}!Vector@{Vector}}
+\index{Vector@{Vector}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{Vector()}{Vector()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{class_vector_af7c03b4a2ef0871e5dd70cf4920bddfc} 
+Vector::\+\+Vector (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vector}{Vector}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Конструктор копирования. 
+
+\Hypertarget{class_vector_a0913d42f0305c41918cbd85d0ca34046}\index{Vector@{Vector}!````~Vector@{\texorpdfstring{$\sim$}{\string~}Vector}}
+\index{````~Vector@{\texorpdfstring{$\sim$}{\string~}Vector}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Vector()}{\string~Vector()}}
+{\footnotesize\ttfamily \label{class_vector_a0913d42f0305c41918cbd85d0ca34046} 
+Vector::\+\texorpdfstring{$\sim$}{\string~}\+Vector (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Деструктор (динамических ресурсов нет). 
+
+
+
+\label{class_vector_doc-func-members}
+\Hypertarget{class_vector_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_vector_ae23a9afc7e19f5ed1cfa29c5f7f1a54e}\index{Vector@{Vector}!cosineBetween@{cosineBetween}}
+\index{cosineBetween@{cosineBetween}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{cosineBetween()}{cosineBetween()}}
+{\footnotesize\ttfamily \label{class_vector_ae23a9afc7e19f5ed1cfa29c5f7f1a54e} 
+double Vector::\+cosine\+Between (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vector}{Vector}} \&}]{other}{}\end{DoxyParamCaption}) const}
+
+
+
+Вычисляет косинус угла между векторами. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Второй вектор. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Значение косинуса в диапазоне \+[-\/1; 1]\+. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+domain\+\_\+error} & Если один из векторов имеет нулевую длину. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_vector_a08f4588449785d7eb5917ce785088554}\index{Vector@{Vector}!displacement@{displacement}}
+\index{displacement@{displacement}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{displacement()}{displacement()}}
+{\footnotesize\ttfamily \label{class_vector_a08f4588449785d7eb5917ce785088554} 
+\doxymbox{\hyperlink{struct_point3_d}{Point3D}} Vector::\+displacement (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает компоненты вектора (конец минус начало). 
+
+\Hypertarget{class_vector_afc40fff7f58609ccf7ecf2861ab4ed97}\index{Vector@{Vector}!getEnd@{getEnd}}
+\index{getEnd@{getEnd}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{getEnd()}{getEnd()}}
+{\footnotesize\ttfamily \label{class_vector_afc40fff7f58609ccf7ecf2861ab4ed97} 
+\doxymbox{\hyperlink{struct_point3_d}{Point3D}} Vector::\+get\+End (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает координаты конца вектора. 
+
+\Hypertarget{class_vector_a3a9d3194eebe2ec6e1b49750e33b505e}\index{Vector@{Vector}!getStart@{getStart}}
+\index{getStart@{getStart}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{getStart()}{getStart()}}
+{\footnotesize\ttfamily \label{class_vector_a3a9d3194eebe2ec6e1b49750e33b505e} 
+\doxymbox{\hyperlink{struct_point3_d}{Point3D}} Vector::\+get\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает координаты начала вектора. 
+
+\Hypertarget{class_vector_ac724fdb52264b4933447b88132eb08ab}\index{Vector@{Vector}!length@{length}}
+\index{length@{length}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{length()}{length()}}
+{\footnotesize\ttfamily \label{class_vector_ac724fdb52264b4933447b88132eb08ab} 
+double Vector::\+length (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Вычисляет длину вектора. 
+
+\Hypertarget{class_vector_a077dafc11ce63eadf4c43b45406f546d}\index{Vector@{Vector}!operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}}
+\index{operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}=()}{operator*=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_vector_a077dafc11ce63eadf4c43b45406f546d} 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& Vector::\+operator\texorpdfstring{$\ast$}{*}= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vector}{Vector}} \&}]{other}{}\end{DoxyParamCaption})}
+
+
+
+Заменяет вектор его векторным произведением на {\ttfamily other}. 
+
+\Hypertarget{class_vector_ab2245c350bd09a5d191dddc60ba9b165}\index{Vector@{Vector}!operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}}
+\index{operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}=()}{operator*=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_vector_ab2245c350bd09a5d191dddc60ba9b165} 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& Vector::\+operator\texorpdfstring{$\ast$}{*}= (\begin{DoxyParamCaption}\item[{double}]{factor}{}\end{DoxyParamCaption})}
+
+
+
+Умножает вектор на число {\ttfamily factor}. 
+
+\Hypertarget{class_vector_acbcb1ffd04d881d2d9d693193787e556}\index{Vector@{Vector}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}}
+{\footnotesize\ttfamily \label{class_vector_acbcb1ffd04d881d2d9d693193787e556} 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& Vector::\+operator+= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vector}{Vector}} \&}]{other}{}\end{DoxyParamCaption})}
+
+
+
+Прибавляет вектор {\ttfamily other} (сложение компонент). 
+
+\Hypertarget{class_vector_a1b5f826d645256ea206622da31190307}\index{Vector@{Vector}!operator-\/=@{operator-\/=}}
+\index{operator-\/=@{operator-\/=}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator-\/=()}{operator-=()}}
+{\footnotesize\ttfamily \label{class_vector_a1b5f826d645256ea206622da31190307} 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& Vector::\+operator-\/= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vector}{Vector}} \&}]{other}{}\end{DoxyParamCaption})}
+
+
+
+Вычитает вектор {\ttfamily other} (вычитание компонент). 
+
+\Hypertarget{class_vector_a2afc6caf9a4212943a9a764ac0e8da46}\index{Vector@{Vector}!operator/=@{operator/=}}
+\index{operator/=@{operator/=}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator/=()}{operator/=()}}
+{\footnotesize\ttfamily \label{class_vector_a2afc6caf9a4212943a9a764ac0e8da46} 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& Vector::\+operator/\+= (\begin{DoxyParamCaption}\item[{double}]{divisor}{}\end{DoxyParamCaption})}
+
+
+
+Делит вектор на число. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em divisor} & Делитель. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & Если делитель равен нулю. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_vector_a71fb463d970546220240104bacddd191}\index{Vector@{Vector}!operator=@{operator=}}
+\index{operator=@{operator=}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{class_vector_a71fb463d970546220240104bacddd191} 
+\doxymbox{\hyperlink{class_vector}{Vector}} \& Vector::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vector}{Vector}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Присваивание копированием. 
+
+
+
+\label{class_vector_doc-variable-members}
+\Hypertarget{class_vector_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_vector_a83df6eff52dacef6312a7774da192a9d}\index{Vector@{Vector}!kEpsilon@{kEpsilon}}
+\index{kEpsilon@{kEpsilon}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{kEpsilon}{kEpsilon}}
+{\footnotesize\ttfamily \label{class_vector_a83df6eff52dacef6312a7774da192a9d} 
+double Vector::\+k\+Epsilon = 1e-\/9\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+
+
+Допуск, с которым сравниваются вещественные числа. 
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_vector_8h}{Vector.\+h}}\item 
+\doxymbox{\hyperlink{_vector_8cpp}{Vector.\+cpp}}\end{DoxyCompactItemize}

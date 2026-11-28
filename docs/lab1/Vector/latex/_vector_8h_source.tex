@@ -1,0 +1,90 @@
+\doxysection{Vector.\+h}
+\hypertarget{_vector_8h_source}{}\label{_vector_8h_source}\index{Vector.h@{Vector.h}}
+\doxymbox{\hyperlink{_vector_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ VECTOR\_H}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ VECTOR\_H}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <iosfwd>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_point3_d}{Point3D}}\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct_point3_d_abf9d1f564d599503cdb114934c7044b7}{x}}\{0.0\};\ \ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct_point3_d_abcb44b06e310b076fa9d65dec8541dd4}{y}}\{0.0\};\ \ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct_point3_d_a9f4a32e3afccb3c9fe9b5cd88e179c3d}{z}}\{0.0\};\ \ }
+\DoxyCodeLine{00019\ \};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\ \{}
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{class_vector_a83df6eff52dacef6312a7774da192a9d}{kEpsilon}}\ =\ 1e-\/9;}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\&\ start,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\&\ end);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \ \ \ \ \doxymbox{\hyperlink{class_vector_af7c03b4a2ef0871e5dd70cf4920bddfc}{Vector}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ other)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ \doxymbox{\hyperlink{class_vector_a71fb463d970546220240104bacddd191}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ other)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{class_vector_a0913d42f0305c41918cbd85d0ca34046}{\string~Vector}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \ \ \ \ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\ \doxymbox{\hyperlink{class_vector_a3a9d3194eebe2ec6e1b49750e33b505e}{getStart}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00059\ \ \ \ \ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\ \doxymbox{\hyperlink{class_vector_afc40fff7f58609ccf7ecf2861ab4ed97}{getEnd}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00062\ \ \ \ \ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\ \doxymbox{\hyperlink{class_vector_a08f4588449785d7eb5917ce785088554}{displacement}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{class_vector_ac724fdb52264b4933447b88132eb08ab}{length}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{class_vector_ae23a9afc7e19f5ed1cfa29c5f7f1a54e}{cosineBetween}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00076\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ \doxymbox{\hyperlink{class_vector_acbcb1ffd04d881d2d9d693193787e556}{operator+=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ other);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00079\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ \doxymbox{\hyperlink{class_vector_a1b5f826d645256ea206622da31190307}{operator-\/=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ other);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00082\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ \doxymbox{\hyperlink{class_vector_a077dafc11ce63eadf4c43b45406f546d}{operator*=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ other);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00085\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ \doxymbox{\hyperlink{class_vector_a077dafc11ce63eadf4c43b45406f546d}{operator*=}}(\textcolor{keywordtype}{double}\ factor);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00092\ \ \ \ \ \doxymbox{\hyperlink{class_vector_aa7cd5c26e95000b885a8ba842b3ca182}{Vector}}\&\ \doxymbox{\hyperlink{class_vector_a2afc6caf9a4212943a9a764ac0e8da46}{operator/=}}(\textcolor{keywordtype}{double}\ divisor);}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ setDisplacement(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\&\ components);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{bool}\ isZeroLength()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\ start\_;\ \ }
+\DoxyCodeLine{00102\ \ \ \ \ \doxymbox{\hyperlink{struct_point3_d}{Point3D}}\ end\_;\ \ \ \ }
+\DoxyCodeLine{00103\ \};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00106\ \doxymbox{\hyperlink{class_vector}{Vector}}\ \doxymbox{\hyperlink{_vector_8h_aa00684a017bf5c29d04889cd160208dc}{operator+}}(\doxymbox{\hyperlink{class_vector}{Vector}}\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00109\ \doxymbox{\hyperlink{class_vector}{Vector}}\ \doxymbox{\hyperlink{_vector_8h_a23f5fd27917e1626fc0a07fd5b635f66}{operator-\/}}(\doxymbox{\hyperlink{class_vector}{Vector}}\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00112\ \doxymbox{\hyperlink{class_vector}{Vector}}\ \doxymbox{\hyperlink{_vector_8h_a1ae39ac7c2f8bb7bea42adac6f1840d0}{operator*}}(\doxymbox{\hyperlink{class_vector}{Vector}}\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00115\ \doxymbox{\hyperlink{class_vector}{Vector}}\ \doxymbox{\hyperlink{_vector_8h_a1ae39ac7c2f8bb7bea42adac6f1840d0}{operator*}}(\doxymbox{\hyperlink{class_vector}{Vector}}\ lhs,\ \textcolor{keywordtype}{double}\ factor);}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00118\ \doxymbox{\hyperlink{class_vector}{Vector}}\ \doxymbox{\hyperlink{_vector_8h_a1ae39ac7c2f8bb7bea42adac6f1840d0}{operator*}}(\textcolor{keywordtype}{double}\ factor,\ \doxymbox{\hyperlink{class_vector}{Vector}}\ rhs);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00121\ \doxymbox{\hyperlink{class_vector}{Vector}}\ \doxymbox{\hyperlink{_vector_8h_aae3b3d6aa48ebf805075f754c2daa74f}{operator/}}(\doxymbox{\hyperlink{class_vector}{Vector}}\ lhs,\ \textcolor{keywordtype}{double}\ divisor);}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00124\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_vector_8h_ac796317d3d11586aaa72940f67df26b1}{operator==}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00127\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_vector_8h_ab29e509623d9039177ab85ceef049314}{operator!=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00130\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_vector_8h_a3b3e3f540f7a7d69e9ec6b98b056321f}{operator<}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00133\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_vector_8h_a38f0b28a700278327efd545b0588f020}{operator>}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00136\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_vector_8h_a0507077feb46151939da91d666f40bb9}{operator<=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00139\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_vector_8h_a539477257e2c2ed0e5192d7c63e8d49d}{operator>=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ rhs);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00144\ std::ostream\&\ \doxymbox{\hyperlink{_vector_8h_aabfc95862cf6f45fde62716635aeb476}{operator<<}}(std::ostream\&\ out,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ vector);}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00151\ std::istream\&\ \doxymbox{\hyperlink{_vector_8h_ad6e2d7aa1cf3ff3b0b4cc171190bb5bd}{operator>>}}(std::istream\&\ in,\ \doxymbox{\hyperlink{class_vector}{Vector}}\&\ vector);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ VECTOR\_H}}
+
+\end{DoxyCode}

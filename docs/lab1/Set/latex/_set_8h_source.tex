@@ -1,0 +1,111 @@
+\doxysection{Set.\+h}
+\hypertarget{_set_8h_source}{}\label{_set_8h_source}\doxymbox{\hyperlink{_set_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ SET\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ SET\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <iosfwd>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_set}{Set}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}(\textcolor{keyword}{const}\ std::string\&\ atom);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ atom);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set}{Set}}\&\ set);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ \ \ \ \ \doxymbox{\hyperlink{class_element_a8fc53658520ee5dc63b0050f9b31980c}{Element}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\&\ other)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00046\ \ \ \ \ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\&\ \doxymbox{\hyperlink{class_element_a3ff8321ea084e1aa712c524222961347}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\&\ other)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{class_element_ac9655f5392fabc0c8b0b1c2118b2778f}{\string~Element}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\ \doxymbox{\hyperlink{class_element_a067e82ecab2e106fd3fc872a1cc764ae}{fromString}}(\textcolor{keyword}{const}\ std::string\&\ text);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_element_a79a6aac52291e0d993cd0c325f7c4553}{isSet}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \doxymbox{\hyperlink{class_element_a6a3e4410429a7f7f02b9877358297e01}{getAtom}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set}{Set}}\&\ \doxymbox{\hyperlink{class_element_ae75c601313f38214dccd313f34a11839}{getSet}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00067\ \ \ \ \ std::string\ \doxymbox{\hyperlink{class_element_ab1f1fdc56fcce8abd46e673c6b75eda8}{toString}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_element_ac1bb3c155da9123cb06dfec67045cfd0}{operator==}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_element_a3d8af7fbf9d934da1a59caf7cffd22f3}{operator!=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00076\ \ \ \ \ std::string\ atom\_;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ std::shared\_ptr<const\ Set>\ set\_;\ \ \ }
+\DoxyCodeLine{00078\ \};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00087\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\ \{}
+\DoxyCodeLine{00088\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ std::size\_t\ \doxymbox{\hyperlink{class_set_a3c0d62ef0339ceb92ca575d14f0c10f8}{kMaxPowerSetCardinality}}\ =\ 16;}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00093\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00096\ \ \ \ \ \doxymbox{\hyperlink{class_set_a1807bdf766b361d2cf30d7f393f2854e}{Set}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00099\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ \doxymbox{\hyperlink{class_set_ab232ac11f6c5c82752aa68d35ae26781}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00102\ \ \ \ \ \doxymbox{\hyperlink{class_set_ac6da221746d5068a3434d04150be3dba}{\string~Set}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\ \doxymbox{\hyperlink{class_set_ac40e48cbef5509b37af95d9e83e2de9c}{fromString}}(\textcolor{keyword}{const}\ std::string\&\ text);}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_a1cf24646271b309f8b2ba131f63f7e6d}{isEmpty}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00114\ \ \ \ \ std::size\_t\ \doxymbox{\hyperlink{class_set_a68c2ecf75b576a34fb4b23af2c184465}{cardinality}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_a268848707ca7001881ddd613ff5ec32d}{add}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element}{Element}}\&\ element);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_a6c10fae12542e233354d8633641adf95}{remove}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element}{Element}}\&\ element);}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_aa18810d5714166f03196e53b79fcb917}{contains}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element}{Element}}\&\ element)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_af36fa71f4387139601239304e28f4194}{operator[]}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_element}{Element}}\&\ element)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00138\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\ \doxymbox{\hyperlink{class_set_a2933b90af89f542bd331963400de5e36}{powerSet}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00141\ \ \ \ \ std::string\ \doxymbox{\hyperlink{class_set_a7f9ea45767da71c8948bf9084181a581}{toString}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00144\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ \doxymbox{\hyperlink{class_set_ad8d040cff9b55a2cb219b64194a4e2d5}{operator+=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other);}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00147\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ \doxymbox{\hyperlink{class_set_ac78bb0d87da13a1c52ac4b87c3950165}{operator*=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other);}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00150\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ \doxymbox{\hyperlink{class_set_a4db7202a84f1ee7266f5510c1994f97a}{operator-\/=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other);}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_a84c404faca958ceb200303648162b8f9}{operator==}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_set_a042befd0edd17fcc2b3a25859ca44bbb}{operator!=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{bool}\ containsAllOf(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{void}\ filterByMembership(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\&\ other,\ \textcolor{keywordtype}{bool}\ keepMembers);}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00166\ \ \ \ \ \doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}}\ subsetByMask(std::size\_t\ mask)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ std::vector<Element>\ elements\_;\ \ }
+\DoxyCodeLine{00169\ \};}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00172\ \doxymbox{\hyperlink{class_set}{Set}}\ \doxymbox{\hyperlink{_set_8h_a8d7160d8697b63076406663a63d72bc2}{operator+}}(\doxymbox{\hyperlink{class_set}{Set}}\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set}{Set}}\&\ rhs);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00175\ \doxymbox{\hyperlink{class_set}{Set}}\ \doxymbox{\hyperlink{_set_8h_aa1509ce8d603fc59f7b36f5bcf02736a}{operator*}}(\doxymbox{\hyperlink{class_set}{Set}}\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set}{Set}}\&\ rhs);}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00178\ \doxymbox{\hyperlink{class_set}{Set}}\ \doxymbox{\hyperlink{_set_8h_a985f934e8fcf13eea156b9c496379ce7}{operator-\/}}(\doxymbox{\hyperlink{class_set}{Set}}\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set}{Set}}\&\ rhs);}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00181\ std::ostream\&\ \doxymbox{\hyperlink{_set_8h_a5d6e730fb580c94733c93a0fb74fdb3a}{operator<<}}(std::ostream\&\ out,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_set}{Set}}\&\ set);}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00188\ std::istream\&\ \doxymbox{\hyperlink{_set_8h_afd3b88a900a68e623b3f58abfcdf6824}{operator>>}}(std::istream\&\ in,\ \doxymbox{\hyperlink{class_set}{Set}}\&\ set);}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ SET\_H}}
+
+\end{DoxyCode}
