@@ -1,0 +1,119 @@
+\doxysection{Vector\+Tests.\+cpp File Reference}
+\hypertarget{_vector_tests_8cpp}{}\label{_vector_tests_8cpp}\index{VectorTests.cpp@{VectorTests.cpp}}
+{\ttfamily \+\#include $<$catch2/\+catch\+\_\+approx.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$catch2/\+catch\+\_\+test\+\_\+macros.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include "{}Vector.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a295a8848372e168f6a7c644c8804f0e5}{TEST\+\_\+\+CASE}} ("{}Конструкторы и получение координат концов"{}, "{}\+[vector]\+\+[basic]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_aa3def60b0c542b99070a36925455b8fa}{TEST\+\_\+\+CASE}} ("{}Копирование"{}, "{}\+[vector]\+\+[copy]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_acca3a27c8d705973cc838d07f3ffbe2a}{TEST\+\_\+\+CASE}} ("{}Длина вектора"{}, "{}\+[vector]\+\+[length]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a22f8819a61d40857887a6d773d11fc36}{TEST\+\_\+\+CASE}} ("{}Сложение"{}, "{}\+[vector]\+\+[add]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a0d3d2fb952a8857220330397c31a1da2}{TEST\+\_\+\+CASE}} ("{}Вычитание"{}, "{}\+[vector]\+\+[subtract]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a4f6c7749ffc45ae1896abc0d351df59b}{TEST\+\_\+\+CASE}} ("{}Векторное произведение"{}, "{}\+[vector]\+\+[cross]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a0a07a263a9ffc63b0ceb058cdad57346}{TEST\+\_\+\+CASE}} ("{}Произведение на число"{}, "{}\+[vector]\+\+[scale]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a4ddbcf522756abb34ba71b1201fec30e}{TEST\+\_\+\+CASE}} ("{}Деление на число"{}, "{}\+[vector]\+\+[divide]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a47e93b0d10d1ec77cd8d8267fa41e387}{TEST\+\_\+\+CASE}} ("{}Косинус угла между векторами"{}, "{}\+[vector]\+\+[cosine]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_ac8c6cb821a404d7d96103a65cb5989e8}{TEST\+\_\+\+CASE}} ("{}Сравнение по длине"{}, "{}\+[vector]\+\+[compare]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_a2a51e3ce52d586d8e4133538a134dd2e}{TEST\+\_\+\+CASE}} ("{}Равенство"{}, "{}\+[vector]\+\+[equality]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_aca9c30e281d29527d66f274738cbefcb}{TEST\+\_\+\+CASE}} ("{}Запись в поток"{}, "{}\+[vector]\+\+[io]\+"{})
+\item 
+\doxymbox{\hyperlink{_vector_tests_8cpp_ab6547ed4ba300c60be2bc645eacba4db}{TEST\+\_\+\+CASE}} ("{}Чтение из потока"{}, "{}\+[vector]\+\+[io]\+"{})
+\end{DoxyCompactItemize}
+
+
+\label{_vector_tests_8cpp_doc-func-members}
+\Hypertarget{_vector_tests_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_vector_tests_8cpp_a4f6c7749ffc45ae1896abc0d351df59b}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a4f6c7749ffc45ae1896abc0d351df59b} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Векторное произведение"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[cross]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a0d3d2fb952a8857220330397c31a1da2}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a0d3d2fb952a8857220330397c31a1da2} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Вычитание"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[subtract]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a4ddbcf522756abb34ba71b1201fec30e}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a4ddbcf522756abb34ba71b1201fec30e} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Деление на число"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[divide]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_acca3a27c8d705973cc838d07f3ffbe2a}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_acca3a27c8d705973cc838d07f3ffbe2a} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Длина вектора"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[length]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_aca9c30e281d29527d66f274738cbefcb}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_aca9c30e281d29527d66f274738cbefcb} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Запись в поток"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[io]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a295a8848372e168f6a7c644c8804f0e5}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a295a8848372e168f6a7c644c8804f0e5} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Конструкторы и получение координат концов"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[basic]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_aa3def60b0c542b99070a36925455b8fa}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [7/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_aa3def60b0c542b99070a36925455b8fa} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Копирование"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[copy]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a47e93b0d10d1ec77cd8d8267fa41e387}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [8/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a47e93b0d10d1ec77cd8d8267fa41e387} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Косинус угла между векторами"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[cosine]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a0a07a263a9ffc63b0ceb058cdad57346}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [9/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a0a07a263a9ffc63b0ceb058cdad57346} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Произведение на число"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[scale]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a2a51e3ce52d586d8e4133538a134dd2e}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [10/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a2a51e3ce52d586d8e4133538a134dd2e} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Равенство"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[equality]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_a22f8819a61d40857887a6d773d11fc36}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [11/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_a22f8819a61d40857887a6d773d11fc36} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Сложение"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[add]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_ac8c6cb821a404d7d96103a65cb5989e8}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [12/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_ac8c6cb821a404d7d96103a65cb5989e8} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Сравнение по длине"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[compare]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_vector_tests_8cpp_ab6547ed4ba300c60be2bc645eacba4db}\index{VectorTests.cpp@{VectorTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!VectorTests.cpp@{VectorTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [13/13]}}
+{\footnotesize\ttfamily \label{_vector_tests_8cpp_ab6547ed4ba300c60be2bc645eacba4db} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Чтение из потока"{}}]{}{, }\item[{"{}"{}}]{}{\+[vector]\+\+[io]\+}\end{DoxyParamCaption})}
+

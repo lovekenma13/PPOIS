@@ -1,0 +1,93 @@
+\doxysection{Set.\+h File Reference}
+\hypertarget{_set_8h}{}\label{_set_8h}\index{Set.h@{Set.h}}
+
+
+Объявление классов \doxylink{class_element}{Element} и \doxylink{class_set}{Set} — неориентированного канторовского множества.  
+
+
+{\ttfamily \+\#include $<$cstddef$>$}\newline
+{\ttfamily \+\#include $<$iosfwd$>$}\newline
+{\ttfamily \+\#include $<$memory$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_element}{Element}}
+\begin{DoxyCompactList}\small\item\em Элемент множества:\+ атом (непустая строка) или вложенное множество. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_set}{Set}}
+\begin{DoxyCompactList}\small\item\em Неориентированное канторовское множество. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_set}{Set}} \doxymbox{\hyperlink{_set_8h_a8d7160d8697b63076406663a63d72bc2}{operator+}} (\doxymbox{\hyperlink{class_set}{Set}} lhs, const \doxymbox{\hyperlink{class_set}{Set}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Объединение двух множеств. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \doxymbox{\hyperlink{_set_8h_aa1509ce8d603fc59f7b36f5bcf02736a}{operator\texorpdfstring{$\ast$}{*}}} (\doxymbox{\hyperlink{class_set}{Set}} lhs, const \doxymbox{\hyperlink{class_set}{Set}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Пересечение двух множеств. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \doxymbox{\hyperlink{_set_8h_a985f934e8fcf13eea156b9c496379ce7}{operator-\/}} (\doxymbox{\hyperlink{class_set}{Set}} lhs, const \doxymbox{\hyperlink{class_set}{Set}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Разность двух множеств. \end{DoxyCompactList}\item 
+std::\+ostream \& \doxymbox{\hyperlink{_set_8h_a5d6e730fb580c94733c93a0fb74fdb3a}{operator$<$$<$}} (std::\+ostream \&out, const \doxymbox{\hyperlink{class_set}{Set}} \&set)
+\begin{DoxyCompactList}\small\item\em Записывает множество в поток в виде {\ttfamily \{a, b, \{c\}\}}. \end{DoxyCompactList}\item 
+std::\+istream \& \doxymbox{\hyperlink{_set_8h_afd3b88a900a68e623b3f58abfcdf6824}{operator$>$$>$}} (std::\+istream \&in, \doxymbox{\hyperlink{class_set}{Set}} \&set)
+\begin{DoxyCompactList}\small\item\em Читает множество из потока (одно выражение в фигурных скобках). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Объявление классов \doxylink{class_element}{Element} и \doxylink{class_set}{Set} — неориентированного канторовского множества. 
+
+Элементы множества не повторяются и не упорядочены. Элементом может быть как атом (строка, например {\ttfamily a}), так и другое множество. 
+
+\label{_set_8h_doc-func-members}
+\Hypertarget{_set_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_set_8h_aa1509ce8d603fc59f7b36f5bcf02736a}\index{Set.h@{Set.h}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!Set.h@{Set.h}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \label{_set_8h_aa1509ce8d603fc59f7b36f5bcf02736a} 
+\doxymbox{\hyperlink{class_set}{Set}} operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_set}{Set}}}]{lhs}{, }\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{rhs}{}\end{DoxyParamCaption})}
+
+
+
+Пересечение двух множеств. 
+
+\Hypertarget{_set_8h_a8d7160d8697b63076406663a63d72bc2}\index{Set.h@{Set.h}!operator+@{operator+}}
+\index{operator+@{operator+}!Set.h@{Set.h}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily \label{_set_8h_a8d7160d8697b63076406663a63d72bc2} 
+\doxymbox{\hyperlink{class_set}{Set}} operator+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_set}{Set}}}]{lhs}{, }\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{rhs}{}\end{DoxyParamCaption})}
+
+
+
+Объединение двух множеств. 
+
+\Hypertarget{_set_8h_a985f934e8fcf13eea156b9c496379ce7}\index{Set.h@{Set.h}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!Set.h@{Set.h}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \label{_set_8h_a985f934e8fcf13eea156b9c496379ce7} 
+\doxymbox{\hyperlink{class_set}{Set}} operator-\/ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_set}{Set}}}]{lhs}{, }\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{rhs}{}\end{DoxyParamCaption})}
+
+
+
+Разность двух множеств. 
+
+\Hypertarget{_set_8h_a5d6e730fb580c94733c93a0fb74fdb3a}\index{Set.h@{Set.h}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Set.h@{Set.h}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily \label{_set_8h_a5d6e730fb580c94733c93a0fb74fdb3a} 
+std::\+ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{out}{, }\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{set}{}\end{DoxyParamCaption})}
+
+
+
+Записывает множество в поток в виде {\ttfamily \{a, b, \{c\}\}}. 
+
+\Hypertarget{_set_8h_afd3b88a900a68e623b3f58abfcdf6824}\index{Set.h@{Set.h}!operator$>$$>$@{operator$>$$>$}}
+\index{operator$>$$>$@{operator$>$$>$}!Set.h@{Set.h}}
+\doxysubsubsection{\texorpdfstring{operator$>$$>$()}{operator>>()}}
+{\footnotesize\ttfamily \label{_set_8h_afd3b88a900a68e623b3f58abfcdf6824} 
+std::\+istream \& operator$>$$>$ (\begin{DoxyParamCaption}\item[{std::\+istream \&}]{in}{, }\item[{\doxymbox{\hyperlink{class_set}{Set}} \&}]{set}{}\end{DoxyParamCaption})}
+
+
+
+Читает множество из потока (одно выражение в фигурных скобках). 
+
+При ошибке формата у потока выставляется failbit, а множество не изменяется. 
