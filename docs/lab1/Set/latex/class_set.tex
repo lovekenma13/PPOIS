@@ -1,0 +1,290 @@
+\doxysection{Set Class Reference}
+\hypertarget{class_set}{}\label{class_set}\index{Set@{Set}}
+
+
+Неориентированное канторовское множество.  
+
+
+
+
+{\ttfamily \+\#include $<$Set.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}{Set}} ()=default
+\begin{DoxyCompactList}\small\item\em Создаёт пустое множество. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set_a1807bdf766b361d2cf30d7f393f2854e}{Set}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Конструктор копирования. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \& \doxymbox{\hyperlink{class_set_ab232ac11f6c5c82752aa68d35ae26781}{operator=}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Присваивание копированием. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set_ac6da221746d5068a3434d04150be3dba}{\texorpdfstring{$\sim$}{\string~}\+Set}} ()=default
+\begin{DoxyCompactList}\small\item\em Деструктор. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_a1cf24646271b309f8b2ba131f63f7e6d}{is\+Empty}} () const
+\begin{DoxyCompactList}\small\item\em Проверка на пустое множество. \end{DoxyCompactList}\item 
+std::\+size\+\_\+t \doxymbox{\hyperlink{class_set_a68c2ecf75b576a34fb4b23af2c184465}{cardinality}} () const
+\begin{DoxyCompactList}\small\item\em Мощность множества (число элементов). \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_a268848707ca7001881ddd613ff5ec32d}{add}} (const \doxymbox{\hyperlink{class_element}{Element}} \&element)
+\begin{DoxyCompactList}\small\item\em Добавляет элемент. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_a6c10fae12542e233354d8633641adf95}{remove}} (const \doxymbox{\hyperlink{class_element}{Element}} \&element)
+\begin{DoxyCompactList}\small\item\em Удаляет элемент. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_aa18810d5714166f03196e53b79fcb917}{contains}} (const \doxymbox{\hyperlink{class_element}{Element}} \&element) const
+\begin{DoxyCompactList}\small\item\em Проверка принадлежности элемента множеству. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_af36fa71f4387139601239304e28f4194}{operator\+[$\,$]\+}} (const \doxymbox{\hyperlink{class_element}{Element}} \&element) const
+\begin{DoxyCompactList}\small\item\em Проверка принадлежности элемента множеству (операция {\ttfamily \+[]\+}). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \doxymbox{\hyperlink{class_set_a2933b90af89f542bd331963400de5e36}{power\+Set}} () const
+\begin{DoxyCompactList}\small\item\em Строит булеан — множество всех подмножеств. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{class_set_a7f9ea45767da71c8948bf9084181a581}{to\+String}} () const
+\begin{DoxyCompactList}\small\item\em Текстовое представление вида {\ttfamily \{a, b, \{c\}\}}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \& \doxymbox{\hyperlink{class_set_ad8d040cff9b55a2cb219b64194a4e2d5}{operator+=}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other)
+\begin{DoxyCompactList}\small\item\em Объединение:\+ добавляет все элементы {\ttfamily other}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \& \doxymbox{\hyperlink{class_set_ac78bb0d87da13a1c52ac4b87c3950165}{operator\texorpdfstring{$\ast$}{*}=}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other)
+\begin{DoxyCompactList}\small\item\em Пересечение:\+ оставляет только элементы, принадлежащие {\ttfamily other}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_set}{Set}} \& \doxymbox{\hyperlink{class_set_a4db7202a84f1ee7266f5510c1994f97a}{operator-\/=}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other)
+\begin{DoxyCompactList}\small\item\em Разность:\+ удаляет элементы, принадлежащие {\ttfamily other}. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_a84c404faca958ceb200303648162b8f9}{operator==}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other) const
+\begin{DoxyCompactList}\small\item\em Равенство множеств (без учёта порядка элементов). \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_set_a042befd0edd17fcc2b3a25859ca44bbb}{operator!=}} (const \doxymbox{\hyperlink{class_set}{Set}} \&other) const
+\begin{DoxyCompactList}\small\item\em Неравенство множеств. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_set}{Set}} \doxymbox{\hyperlink{class_set_ac40e48cbef5509b37af95d9e83e2de9c}{from\+String}} (const std::\+string \&text)
+\begin{DoxyCompactList}\small\item\em Формирует множество из строки, например {\ttfamily \{a, b, \{a, b\}, \{\}, \{a, \{c\}\}\}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr std::\+size\+\_\+t \doxymbox{\hyperlink{class_set_a3c0d62ef0339ceb92ca575d14f0c10f8}{k\+Max\+Power\+Set\+Cardinality}} = 16
+\begin{DoxyCompactList}\small\item\em Наибольшая мощность множества, для которой разрешено строить булеан. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Неориентированное канторовское множество. 
+
+Дубликаты не добавляются, порядок элементов не учитывается при сравнении. Класс не владеет внешними ресурсами, поэтому копирование и освобождение выполняются стандартными средствами. 
+
+\label{class_set_doc-constructors}
+\Hypertarget{class_set_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_set_a3e07b0fec2e0982ee8457c9189e8f7df}\index{Set@{Set}!Set@{Set}}
+\index{Set@{Set}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{Set()}{Set()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_set_a3e07b0fec2e0982ee8457c9189e8f7df} 
+Set::\+\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Создаёт пустое множество. 
+
+\Hypertarget{class_set_a1807bdf766b361d2cf30d7f393f2854e}\index{Set@{Set}!Set@{Set}}
+\index{Set@{Set}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{Set()}{Set()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_set_a1807bdf766b361d2cf30d7f393f2854e} 
+Set::\+\+Set (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Конструктор копирования. 
+
+\Hypertarget{class_set_ac6da221746d5068a3434d04150be3dba}\index{Set@{Set}!````~Set@{\texorpdfstring{$\sim$}{\string~}Set}}
+\index{````~Set@{\texorpdfstring{$\sim$}{\string~}Set}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Set()}{\string~Set()}}
+{\footnotesize\ttfamily \label{class_set_ac6da221746d5068a3434d04150be3dba} 
+Set::\+\texorpdfstring{$\sim$}{\string~}\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Деструктор. 
+
+
+
+\label{class_set_doc-func-members}
+\Hypertarget{class_set_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_set_a268848707ca7001881ddd613ff5ec32d}\index{Set@{Set}!add@{add}}
+\index{add@{add}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}}
+{\footnotesize\ttfamily \label{class_set_a268848707ca7001881ddd613ff5ec32d} 
+bool Set::\+add (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{element}{}\end{DoxyParamCaption})}
+
+
+
+Добавляет элемент. 
+
+\begin{DoxyReturn}{Returns}
+true, если элемент добавлен; false, если он уже был в множестве. 
+\end{DoxyReturn}
+\Hypertarget{class_set_a68c2ecf75b576a34fb4b23af2c184465}\index{Set@{Set}!cardinality@{cardinality}}
+\index{cardinality@{cardinality}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{cardinality()}{cardinality()}}
+{\footnotesize\ttfamily \label{class_set_a68c2ecf75b576a34fb4b23af2c184465} 
+std::\+size\+\_\+t Set::\+cardinality (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Мощность множества (число элементов). 
+
+\Hypertarget{class_set_aa18810d5714166f03196e53b79fcb917}\index{Set@{Set}!contains@{contains}}
+\index{contains@{contains}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily \label{class_set_aa18810d5714166f03196e53b79fcb917} 
+bool Set::\+contains (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{element}{}\end{DoxyParamCaption}) const}
+
+
+
+Проверка принадлежности элемента множеству. 
+
+\Hypertarget{class_set_ac40e48cbef5509b37af95d9e83e2de9c}\index{Set@{Set}!fromString@{fromString}}
+\index{fromString@{fromString}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{fromString()}{fromString()}}
+{\footnotesize\ttfamily \label{class_set_ac40e48cbef5509b37af95d9e83e2de9c} 
+\doxymbox{\hyperlink{class_set}{Set}} Set::\+from\+String (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Формирует множество из строки, например {\ttfamily \{a, b, \{a, b\}, \{\}, \{a, \{c\}\}\}}. 
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & Если строка не соответствует формату. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_set_a1cf24646271b309f8b2ba131f63f7e6d}\index{Set@{Set}!isEmpty@{isEmpty}}
+\index{isEmpty@{isEmpty}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{isEmpty()}{isEmpty()}}
+{\footnotesize\ttfamily \label{class_set_a1cf24646271b309f8b2ba131f63f7e6d} 
+bool Set::\+is\+Empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Проверка на пустое множество. 
+
+\Hypertarget{class_set_a042befd0edd17fcc2b3a25859ca44bbb}\index{Set@{Set}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}}
+{\footnotesize\ttfamily \label{class_set_a042befd0edd17fcc2b3a25859ca44bbb} 
+bool Set::\+operator!= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption}) const}
+
+
+
+Неравенство множеств. 
+
+\Hypertarget{class_set_ac78bb0d87da13a1c52ac4b87c3950165}\index{Set@{Set}!operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}}
+\index{operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}=()}{operator*=()}}
+{\footnotesize\ttfamily \label{class_set_ac78bb0d87da13a1c52ac4b87c3950165} 
+\doxymbox{\hyperlink{class_set}{Set}} \& Set::\+operator\texorpdfstring{$\ast$}{*}= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption})}
+
+
+
+Пересечение:\+ оставляет только элементы, принадлежащие {\ttfamily other}. 
+
+\Hypertarget{class_set_ad8d040cff9b55a2cb219b64194a4e2d5}\index{Set@{Set}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}}
+{\footnotesize\ttfamily \label{class_set_ad8d040cff9b55a2cb219b64194a4e2d5} 
+\doxymbox{\hyperlink{class_set}{Set}} \& Set::\+operator+= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption})}
+
+
+
+Объединение:\+ добавляет все элементы {\ttfamily other}. 
+
+\Hypertarget{class_set_a4db7202a84f1ee7266f5510c1994f97a}\index{Set@{Set}!operator-\/=@{operator-\/=}}
+\index{operator-\/=@{operator-\/=}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator-\/=()}{operator-=()}}
+{\footnotesize\ttfamily \label{class_set_a4db7202a84f1ee7266f5510c1994f97a} 
+\doxymbox{\hyperlink{class_set}{Set}} \& Set::\+operator-\/= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption})}
+
+
+
+Разность:\+ удаляет элементы, принадлежащие {\ttfamily other}. 
+
+\Hypertarget{class_set_ab232ac11f6c5c82752aa68d35ae26781}\index{Set@{Set}!operator=@{operator=}}
+\index{operator=@{operator=}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{class_set_ab232ac11f6c5c82752aa68d35ae26781} 
+\doxymbox{\hyperlink{class_set}{Set}} \& Set::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Присваивание копированием. 
+
+\Hypertarget{class_set_a84c404faca958ceb200303648162b8f9}\index{Set@{Set}!operator==@{operator==}}
+\index{operator==@{operator==}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{class_set_a84c404faca958ceb200303648162b8f9} 
+bool Set::\+operator== (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{other}{}\end{DoxyParamCaption}) const}
+
+
+
+Равенство множеств (без учёта порядка элементов). 
+
+\Hypertarget{class_set_af36fa71f4387139601239304e28f4194}\index{Set@{Set}!operator\+[]\+@{operator[]}}
+\index{operator\+[]\+@{operator[]}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}}
+{\footnotesize\ttfamily \label{class_set_af36fa71f4387139601239304e28f4194} 
+bool Set::\+operator\+[$\,$]\+ (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{element}{}\end{DoxyParamCaption}) const}
+
+
+
+Проверка принадлежности элемента множеству (операция {\ttfamily \+[]\+}). 
+
+\Hypertarget{class_set_a2933b90af89f542bd331963400de5e36}\index{Set@{Set}!powerSet@{powerSet}}
+\index{powerSet@{powerSet}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{powerSet()}{powerSet()}}
+{\footnotesize\ttfamily \label{class_set_a2933b90af89f542bd331963400de5e36} 
+\doxymbox{\hyperlink{class_set}{Set}} Set::\+power\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Строит булеан — множество всех подмножеств. 
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+length\+\_\+error} & Если мощность больше k\+Max\+Power\+Set\+Cardinality. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_set_a6c10fae12542e233354d8633641adf95}\index{Set@{Set}!remove@{remove}}
+\index{remove@{remove}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily \label{class_set_a6c10fae12542e233354d8633641adf95} 
+bool Set::\+remove (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{element}{}\end{DoxyParamCaption})}
+
+
+
+Удаляет элемент. 
+
+\begin{DoxyReturn}{Returns}
+true, если элемент был удалён; false, если его не было. 
+\end{DoxyReturn}
+\Hypertarget{class_set_a7f9ea45767da71c8948bf9084181a581}\index{Set@{Set}!toString@{toString}}
+\index{toString@{toString}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{class_set_a7f9ea45767da71c8948bf9084181a581} 
+std::\+string Set::\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Текстовое представление вида {\ttfamily \{a, b, \{c\}\}}. 
+
+
+
+\label{class_set_doc-variable-members}
+\Hypertarget{class_set_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_set_a3c0d62ef0339ceb92ca575d14f0c10f8}\index{Set@{Set}!kMaxPowerSetCardinality@{kMaxPowerSetCardinality}}
+\index{kMaxPowerSetCardinality@{kMaxPowerSetCardinality}!Set@{Set}}
+\doxysubsubsection{\texorpdfstring{kMaxPowerSetCardinality}{kMaxPowerSetCardinality}}
+{\footnotesize\ttfamily \label{class_set_a3c0d62ef0339ceb92ca575d14f0c10f8} 
+std::\+size\+\_\+t Set::\+k\+Max\+Power\+Set\+Cardinality = 16\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+
+
+Наибольшая мощность множества, для которой разрешено строить булеан. 
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_set_8h}{Set.\+h}}\item 
+\doxymbox{\hyperlink{_set_8cpp}{Set.\+cpp}}\end{DoxyCompactItemize}

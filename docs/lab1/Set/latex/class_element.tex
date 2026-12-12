@@ -1,0 +1,224 @@
+\doxysection{Element Class Reference}
+\hypertarget{class_element}{}\label{class_element}\index{Element@{Element}}
+
+
+Элемент множества:\+ атом (непустая строка) или вложенное множество.  
+
+
+
+
+{\ttfamily \+\#include $<$Set.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_element_a1de350450f55a3eeb7f98b21cdd02c85}{Element}} (const std::\+string \&atom)
+\begin{DoxyCompactList}\small\item\em Создаёт элемент-\/атом. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_element_ab10e7ff46342d1c88e85282c28d480ed}{Element}} (const char \texorpdfstring{$\ast$}{*}atom)
+\begin{DoxyCompactList}\small\item\em Создаёт элемент-\/атом из C-\/строки. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_element_a677ce4489ff3f0de0a57f35465b58ddf}{Element}} (const \doxymbox{\hyperlink{class_set}{Set}} \&set)
+\begin{DoxyCompactList}\small\item\em Создаёт элемент — вложенное множество. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_element_a8fc53658520ee5dc63b0050f9b31980c}{Element}} (const \doxymbox{\hyperlink{class_element}{Element}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Конструктор копирования. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_element}{Element}} \& \doxymbox{\hyperlink{class_element_a3ff8321ea084e1aa712c524222961347}{operator=}} (const \doxymbox{\hyperlink{class_element}{Element}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Присваивание копированием. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_element_ac9655f5392fabc0c8b0b1c2118b2778f}{\texorpdfstring{$\sim$}{\string~}\+Element}} ()=default
+\begin{DoxyCompactList}\small\item\em Деструктор. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_element_a79a6aac52291e0d993cd0c325f7c4553}{is\+Set}} () const
+\begin{DoxyCompactList}\small\item\em Проверяет, является ли элемент множеством. \end{DoxyCompactList}\item 
+const std::\+string \& \doxymbox{\hyperlink{class_element_a6a3e4410429a7f7f02b9877358297e01}{get\+Atom}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает имя атома. \end{DoxyCompactList}\item 
+const \doxymbox{\hyperlink{class_set}{Set}} \& \doxymbox{\hyperlink{class_element_ae75c601313f38214dccd313f34a11839}{get\+Set}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает вложенное множество. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{class_element_ab1f1fdc56fcce8abd46e673c6b75eda8}{to\+String}} () const
+\begin{DoxyCompactList}\small\item\em Текстовое представление элемента. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_element_ac1bb3c155da9123cb06dfec67045cfd0}{operator==}} (const \doxymbox{\hyperlink{class_element}{Element}} \&other) const
+\begin{DoxyCompactList}\small\item\em Равенство элементов:\+ атомы — по имени, множества — как множества. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_element_a3d8af7fbf9d934da1a59caf7cffd22f3}{operator!=}} (const \doxymbox{\hyperlink{class_element}{Element}} \&other) const
+\begin{DoxyCompactList}\small\item\em Неравенство элементов. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_element}{Element}} \doxymbox{\hyperlink{class_element_a067e82ecab2e106fd3fc872a1cc764ae}{from\+String}} (const std::\+string \&text)
+\begin{DoxyCompactList}\small\item\em Разбирает элемент из строки:\+ {\ttfamily \{...\}} — множество, иначе атом. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Элемент множества:\+ атом (непустая строка) или вложенное множество. 
+
+Вложенное множество хранится как неизменяемый общий объект, поэтому копирование элемента дёшево и безопасно (правило нуля). Конструкторы неявные намеренно:\+ так в методы \doxylink{class_set}{Set} можно передавать {\ttfamily "{}a"{}}, {\ttfamily std::\+string} или {\ttfamily \doxylink{class_set}{Set}} напрямую. 
+
+\label{class_element_doc-constructors}
+\Hypertarget{class_element_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_element_a1de350450f55a3eeb7f98b21cdd02c85}\index{Element@{Element}!Element@{Element}}
+\index{Element@{Element}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{Element()}{Element()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{class_element_a1de350450f55a3eeb7f98b21cdd02c85} 
+Element::\+\+Element (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{atom}{}\end{DoxyParamCaption})}
+
+
+
+Создаёт элемент-\/атом. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em atom} & Имя атома:\+ непустое, без пробелов по краям и без символов {\ttfamily \{}, {\ttfamily \}}, {\ttfamily ,}. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & Если имя атома недопустимо. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_element_ab10e7ff46342d1c88e85282c28d480ed}\index{Element@{Element}!Element@{Element}}
+\index{Element@{Element}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{Element()}{Element()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{class_element_ab10e7ff46342d1c88e85282c28d480ed} 
+Element::\+\+Element (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{atom}{}\end{DoxyParamCaption})}
+
+
+
+Создаёт элемент-\/атом из C-\/строки. 
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & при недопустимом имени. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_element_a677ce4489ff3f0de0a57f35465b58ddf}\index{Element@{Element}!Element@{Element}}
+\index{Element@{Element}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{Element()}{Element()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{class_element_a677ce4489ff3f0de0a57f35465b58ddf} 
+Element::\+\+Element (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_set}{Set}} \&}]{set}{}\end{DoxyParamCaption})}
+
+
+
+Создаёт элемент — вложенное множество. 
+
+\Hypertarget{class_element_a8fc53658520ee5dc63b0050f9b31980c}\index{Element@{Element}!Element@{Element}}
+\index{Element@{Element}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{Element()}{Element()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{class_element_a8fc53658520ee5dc63b0050f9b31980c} 
+Element::\+\+Element (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Конструктор копирования. 
+
+\Hypertarget{class_element_ac9655f5392fabc0c8b0b1c2118b2778f}\index{Element@{Element}!````~Element@{\texorpdfstring{$\sim$}{\string~}Element}}
+\index{````~Element@{\texorpdfstring{$\sim$}{\string~}Element}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Element()}{\string~Element()}}
+{\footnotesize\ttfamily \label{class_element_ac9655f5392fabc0c8b0b1c2118b2778f} 
+Element::\+\texorpdfstring{$\sim$}{\string~}\+Element (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Деструктор. 
+
+
+
+\label{class_element_doc-func-members}
+\Hypertarget{class_element_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_element_a067e82ecab2e106fd3fc872a1cc764ae}\index{Element@{Element}!fromString@{fromString}}
+\index{fromString@{fromString}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{fromString()}{fromString()}}
+{\footnotesize\ttfamily \label{class_element_a067e82ecab2e106fd3fc872a1cc764ae} 
+\doxymbox{\hyperlink{class_element}{Element}} Element::\+from\+String (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Разбирает элемент из строки:\+ {\ttfamily \{...\}} — множество, иначе атом. 
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & При ошибке разбора. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_element_a6a3e4410429a7f7f02b9877358297e01}\index{Element@{Element}!getAtom@{getAtom}}
+\index{getAtom@{getAtom}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{getAtom()}{getAtom()}}
+{\footnotesize\ttfamily \label{class_element_a6a3e4410429a7f7f02b9877358297e01} 
+const std::\+string \& Element::\+get\+Atom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает имя атома. 
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+logic\+\_\+error} & Если элемент — множество. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_element_ae75c601313f38214dccd313f34a11839}\index{Element@{Element}!getSet@{getSet}}
+\index{getSet@{getSet}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{getSet()}{getSet()}}
+{\footnotesize\ttfamily \label{class_element_ae75c601313f38214dccd313f34a11839} 
+const \doxymbox{\hyperlink{class_set}{Set}} \& Element::\+get\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает вложенное множество. 
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+logic\+\_\+error} & Если элемент — атом. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_element_a79a6aac52291e0d993cd0c325f7c4553}\index{Element@{Element}!isSet@{isSet}}
+\index{isSet@{isSet}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{isSet()}{isSet()}}
+{\footnotesize\ttfamily \label{class_element_a79a6aac52291e0d993cd0c325f7c4553} 
+bool Element::\+is\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Проверяет, является ли элемент множеством. 
+
+\Hypertarget{class_element_a3d8af7fbf9d934da1a59caf7cffd22f3}\index{Element@{Element}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}}
+{\footnotesize\ttfamily \label{class_element_a3d8af7fbf9d934da1a59caf7cffd22f3} 
+bool Element::\+operator!= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{other}{}\end{DoxyParamCaption}) const}
+
+
+
+Неравенство элементов. 
+
+\Hypertarget{class_element_a3ff8321ea084e1aa712c524222961347}\index{Element@{Element}!operator=@{operator=}}
+\index{operator=@{operator=}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{class_element_a3ff8321ea084e1aa712c524222961347} 
+\doxymbox{\hyperlink{class_element}{Element}} \& Element::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Присваивание копированием. 
+
+\Hypertarget{class_element_ac1bb3c155da9123cb06dfec67045cfd0}\index{Element@{Element}!operator==@{operator==}}
+\index{operator==@{operator==}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{class_element_ac1bb3c155da9123cb06dfec67045cfd0} 
+bool Element::\+operator== (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_element}{Element}} \&}]{other}{}\end{DoxyParamCaption}) const}
+
+
+
+Равенство элементов:\+ атомы — по имени, множества — как множества. 
+
+\Hypertarget{class_element_ab1f1fdc56fcce8abd46e673c6b75eda8}\index{Element@{Element}!toString@{toString}}
+\index{toString@{toString}!Element@{Element}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{class_element_ab1f1fdc56fcce8abd46e673c6b75eda8} 
+std::\+string Element::\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Текстовое представление элемента. 
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_set_8h}{Set.\+h}}\item 
+\doxymbox{\hyperlink{_set_8cpp}{Set.\+cpp}}\end{DoxyCompactItemize}

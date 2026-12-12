@@ -1,0 +1,159 @@
+\doxysection{Set\+Tests.\+cpp File Reference}
+\hypertarget{_set_tests_8cpp}{}\label{_set_tests_8cpp}\index{SetTests.cpp@{SetTests.cpp}}
+{\ttfamily \+\#include $<$catch2/\+catch\+\_\+test\+\_\+macros.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$catch2/\+catch\+\_\+session.\+hpp$>$}\newline
+{\ttfamily \+\#include "{}Set.\+h"{}}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{_set_tests_8cpp_a34b4c3eca7342fbc4cba090d02139902}{CATCH\+\_\+\+CONFIG\+\_\+\+RUNNER}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a472131c4e62ee6473e5227a8caab33ff}{TEST\+\_\+\+CASE}} ("{}Element:\+ атомы"{}, "{}\+[element]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a45db161e6c145b5dd9d3c6fb699eb761}{TEST\+\_\+\+CASE}} ("{}Element:\+ недопустимые атомы"{}, "{}\+[element]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a7ffd1678713be7fa5b01e809bf064953}{TEST\+\_\+\+CASE}} ("{}Element:\+ вложенные множества"{}, "{}\+[element]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_aa45af68ae24be718390cff15a3a2c73b}{TEST\+\_\+\+CASE}} ("{}Element:\+ равенство"{}, "{}\+[element]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a421a9b0b7b9e7ec4789f7908274983c3}{TEST\+\_\+\+CASE}} ("{}Element:\+ разбор из строки"{}, "{}\+[element]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a0cb553572cc52ba87d3cbe9e353ec386}{TEST\+\_\+\+CASE}} ("{}Set:\+ пустота и мощность"{}, "{}\+[set]\+\+[basic]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a0569c3415e4f4fa2e3f65a7856a30f22}{TEST\+\_\+\+CASE}} ("{}Set:\+ добавление и удаление"{}, "{}\+[set]\+\+[basic]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a7e6758792dff4134d457ea1129e282c9}{TEST\+\_\+\+CASE}} ("{}Set:\+ принадлежность"{}, "{}\+[set]\+\+[basic]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_ac34a3382bb4417a0226e69dfe7be6727}{TEST\+\_\+\+CASE}} ("{}Set:\+ разбор из строки"{}, "{}\+[set]\+\+[parse]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a233de884c22a0e41f2136d9311542370}{TEST\+\_\+\+CASE}} ("{}Set:\+ объединение"{}, "{}\+[set]\+\+[union]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a400d7bd074eb991631a05ac65bea5f56}{TEST\+\_\+\+CASE}} ("{}Set:\+ пересечение"{}, "{}\+[set]\+\+[intersection]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a81f7e6233cd1e84e6bb1e28f69ae6509}{TEST\+\_\+\+CASE}} ("{}Set:\+ разность"{}, "{}\+[set]\+\+[difference]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a180dd837759a35c8893a5bdbff8ce208}{TEST\+\_\+\+CASE}} ("{}Set:\+ булеан"{}, "{}\+[set]\+\+[powerset]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_af2ec36e80202729e08b96e5300a58e87}{TEST\+\_\+\+CASE}} ("{}Set:\+ сравнение и копирование"{}, "{}\+[set]\+\+[equality]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a50a6e473cc9dc9c131623c8cf9a6f1fc}{TEST\+\_\+\+CASE}} ("{}Set:\+ запись в поток"{}, "{}\+[set]\+\+[io]\+"{})
+\item 
+\doxymbox{\hyperlink{_set_tests_8cpp_a3cda259391c1e3f4725e43ad5f964a2d}{TEST\+\_\+\+CASE}} ("{}Set:\+ чтение из потока"{}, "{}\+[set]\+\+[io]\+"{})
+\end{DoxyCompactItemize}
+
+
+\label{_set_tests_8cpp_doc-define-members}
+\Hypertarget{_set_tests_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_set_tests_8cpp_a34b4c3eca7342fbc4cba090d02139902}\index{SetTests.cpp@{SetTests.cpp}!CATCH\_CONFIG\_RUNNER@{CATCH\_CONFIG\_RUNNER}}
+\index{CATCH\_CONFIG\_RUNNER@{CATCH\_CONFIG\_RUNNER}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{CATCH\_CONFIG\_RUNNER}{CATCH\_CONFIG\_RUNNER}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a34b4c3eca7342fbc4cba090d02139902} 
+\+\#define CATCH\+\_\+\+CONFIG\+\_\+\+RUNNER}
+
+
+
+\label{_set_tests_8cpp_doc-func-members}
+\Hypertarget{_set_tests_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_set_tests_8cpp_a472131c4e62ee6473e5227a8caab33ff}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a472131c4e62ee6473e5227a8caab33ff} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Element:\+ атомы"{}}]{}{, }\item[{"{}"{}}]{}{\+[element]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a7ffd1678713be7fa5b01e809bf064953}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a7ffd1678713be7fa5b01e809bf064953} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Element:\+ вложенные множества"{}}]{}{, }\item[{"{}"{}}]{}{\+[element]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a45db161e6c145b5dd9d3c6fb699eb761}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a45db161e6c145b5dd9d3c6fb699eb761} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Element:\+ недопустимые атомы"{}}]{}{, }\item[{"{}"{}}]{}{\+[element]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_aa45af68ae24be718390cff15a3a2c73b}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_aa45af68ae24be718390cff15a3a2c73b} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Element:\+ равенство"{}}]{}{, }\item[{"{}"{}}]{}{\+[element]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a421a9b0b7b9e7ec4789f7908274983c3}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a421a9b0b7b9e7ec4789f7908274983c3} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Element:\+ разбор из строки"{}}]{}{, }\item[{"{}"{}}]{}{\+[element]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a180dd837759a35c8893a5bdbff8ce208}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a180dd837759a35c8893a5bdbff8ce208} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ булеан"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[powerset]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a0569c3415e4f4fa2e3f65a7856a30f22}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [7/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a0569c3415e4f4fa2e3f65a7856a30f22} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ добавление и удаление"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[basic]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a50a6e473cc9dc9c131623c8cf9a6f1fc}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [8/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a50a6e473cc9dc9c131623c8cf9a6f1fc} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ запись в поток"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[io]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a233de884c22a0e41f2136d9311542370}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [9/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a233de884c22a0e41f2136d9311542370} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ объединение"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[union]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a400d7bd074eb991631a05ac65bea5f56}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [10/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a400d7bd074eb991631a05ac65bea5f56} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ пересечение"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[intersection]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a7e6758792dff4134d457ea1129e282c9}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [11/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a7e6758792dff4134d457ea1129e282c9} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ принадлежность"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[basic]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a0cb553572cc52ba87d3cbe9e353ec386}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [12/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a0cb553572cc52ba87d3cbe9e353ec386} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ пустота и мощность"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[basic]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_ac34a3382bb4417a0226e69dfe7be6727}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [13/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_ac34a3382bb4417a0226e69dfe7be6727} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ разбор из строки"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[parse]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a81f7e6233cd1e84e6bb1e28f69ae6509}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [14/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a81f7e6233cd1e84e6bb1e28f69ae6509} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ разность"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[difference]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_af2ec36e80202729e08b96e5300a58e87}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [15/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_af2ec36e80202729e08b96e5300a58e87} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ сравнение и копирование"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[equality]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{_set_tests_8cpp_a3cda259391c1e3f4725e43ad5f964a2d}\index{SetTests.cpp@{SetTests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!SetTests.cpp@{SetTests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [16/16]}}
+{\footnotesize\ttfamily \label{_set_tests_8cpp_a3cda259391c1e3f4725e43ad5f964a2d} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Set:\+ чтение из потока"{}}]{}{, }\item[{"{}"{}}]{}{\+[set]\+\+[io]\+}\end{DoxyParamCaption})}
+
