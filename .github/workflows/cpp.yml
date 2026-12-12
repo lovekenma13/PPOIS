@@ -4,15 +4,15 @@ on:
   push:
     branches: ["main", "lab1-vector-set"]
     tags: ["Lab1"]
-    paths: ["lab1/**"]
+    paths: ["lab1/**", ".github/workflows/cpp.yml"]
   pull_request:
     branches: ["main"]
-    paths: ["lab1/**"]
+    paths: ["lab1/**", ".github/workflows/cpp.yml"]
   workflow_dispatch:
 
 jobs:
   lab1:
-    name: Lab1 (C++) build & test
+    name: Lab1 (C++) lint, test & coverage
     runs-on: ubuntu-latest
     env:
       LAB_DIR: lab1
@@ -20,16 +20,41 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install toolchain
-        run: sudo apt-get update -qq && sudo apt-get install -y cmake ninja-build
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y cmake ninja-build cppcheck
 
-      - name: Configure
-        run: cmake -S ./$LAB_DIR -B build -G Ninja
+      - name: Install gcovr
+        run: |
+          python3 -m venv "$HOME/gcovr-venv"
+          "$HOME/gcovr-venv/bin/pip" install gcovr
+          echo "$HOME/gcovr-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Static analysis (cppcheck)
+        run: |
+          cppcheck --std=c++17 --enable=warning,portability \
+            --error-exitcode=1 --inline-suppr \
+            --suppress=missingIncludeSystem --suppress=returnByReference \
+            -I $LAB_DIR/Vector -I $LAB_DIR/Set \
+            $LAB_DIR/Vector/Vector.cpp $LAB_DIR/Vector/main.cpp \
+            $LAB_DIR/Set/Set.cpp $LAB_DIR/Set/main.cpp
+
+      - name: Configure (with coverage)
+        run: >
+          cmake -S ./$LAB_DIR -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_FLAGS="--coverage -O0"
 
       - name: Build
         run: cmake --build build
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
+
+      - name: Check coverage (minimum 90%)
+        run: >
+          gcovr -r $LAB_DIR --object-directory build
+          --exclude ".*Tests\.cpp" --exclude ".*main\.cpp"
+          --print-summary --fail-under-line 90
 
   build-exe-lab1:
     name: Lab1 (C++) build Windows executables
