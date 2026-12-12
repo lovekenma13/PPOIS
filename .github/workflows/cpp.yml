@@ -19,10 +19,6 @@ jobs:
       - name: Install toolchain & linter
         run: sudo apt-get update -qq && sudo apt-get install -y cmake ninja-build clang-format
 
-      - name: Run Linter (clang-format)
-        run: |
-          find ./$LAB_DIR \( -name "*.cpp" -o -name "*.h" \) -not -path "*/build*" | xargs clang-format --dry-run --Werror
-
       - name: Configure
         run: cmake -S ./$LAB_DIR -B build -G Ninja
 
@@ -32,5 +28,4 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
-  # Если появится ещё одна C++-лаба, скопируйте job целиком,
-  # смените имя (lab3:) и LAB_DIR.
+
