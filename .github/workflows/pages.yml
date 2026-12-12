@@ -1,0 +1,57 @@
+name: Documentation (GitHub Pages)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Copy lab2 documentation (pdoc)
+        run: |
+          mkdir -p site/lab2
+          cp -r docs/lab2/. site/lab2/
+
+      - name: Copy lab1 documentation (Doxygen)
+        run: |
+          mkdir -p site/lab1
+          cp -r docs/lab1/Set/html site/lab1/Set
+          cp -r docs/lab1/Vector/html site/lab1/Vector
+
+      - name: Copy landing page
+        run: cp docs/index.html site/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
