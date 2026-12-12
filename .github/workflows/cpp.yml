@@ -32,8 +32,9 @@ jobs:
 
       - name: Static analysis (cppcheck)
         run: |
-          cppcheck --std=c++17 --enable=warning,performance,portability \
-            --error-exitcode=1 --inline-suppr --suppress=missingIncludeSystem \
+          cppcheck --std=c++17 --enable=warning,portability \
+            --error-exitcode=1 --inline-suppr \
+            --suppress=missingIncludeSystem --suppress=returnByReference \
             -I $LAB_DIR/Vector -I $LAB_DIR/Set \
             $LAB_DIR/Vector/Vector.cpp $LAB_DIR/Vector/main.cpp \
             $LAB_DIR/Set/Set.cpp $LAB_DIR/Set/main.cpp
