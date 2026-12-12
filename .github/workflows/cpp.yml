@@ -3,8 +3,11 @@ name: C++ CI
 on:
   push:
     branches: ["main", "lab1-vector-set"]
+    tags: ["Lab1"]
+    paths: ["lab1/**"]
   pull_request:
     branches: ["main"]
+    paths: ["lab1/**"]
   workflow_dispatch:
 
 jobs:
@@ -16,8 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install toolchain & linter
-        run: sudo apt-get update -qq && sudo apt-get install -y cmake ninja-build clang-format
+      - name: Install toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y cmake ninja-build
 
       - name: Configure
         run: cmake -S ./$LAB_DIR -B build -G Ninja
@@ -28,4 +31,51 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
+  build-exe-lab1:
+    name: Lab1 (C++) build Windows executables
+    needs: lab1
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
 
+      - name: Configure (static runtime)
+        run: cmake -S lab1 -B build -DCMAKE_CXX_FLAGS_RELEASE="/MT /O2 /DNDEBUG"
+
+      - name: Build executables
+        run: cmake --build build --config Release --target set_app vector_app
+
+      - name: Collect executables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Get-ChildItem build -Recurse -Include set_app.exe, vector_app.exe | Copy-Item -Destination dist
+          Get-ChildItem dist
+
+      - name: Upload executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab1-executables
+          path: dist/*.exe
+
+  release-lab1:
+    name: Lab1 (C++) publish release
+    needs: build-exe-lab1
+    if: startsWith(github.ref, 'refs/tags/Lab1')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download executables
+        uses: actions/download-artifact@v4
+        with:
+          name: lab1-executables
+          path: dist
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Laboratory work №1
+          body: |
+            Set and Vector classes on C++ with console menus.
+            CI, unit tests (Catch2), Doxygen documentation.
+          files: dist/*.exe
