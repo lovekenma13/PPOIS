@@ -23,3 +23,14 @@ out/
 # Временное
 *.tmp
 *.log
+build-cov/
+coverage*.html
+.venv/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.ruff_cache/
