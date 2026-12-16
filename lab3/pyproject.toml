@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "banksystem"
+version = "1.0.0"
+description = "Лабораторная работа №3: объектная модель банковской системы"
+requires-python = ">=3.9"
+
+[project.scripts]
+banksystem = "banksystem_cli.console:main"
+
+[tool.setuptools]
+packages = ["banksystem", "banksystem_cli"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "N", "I", "C901", "PLR2004", "PLR0913"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-args = 7
+
+[tool.coverage.run]
+source = ["banksystem", "banksystem_cli"]
+omit = ["banksystem_cli/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

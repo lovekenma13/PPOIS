@@ -7,7 +7,7 @@ from sportsclub.club import AttendanceReport
 from sportsclub.competitions import CompetitionEntry
 from sportsclub.enums import PaymentMethod
 from sportsclub.exceptions import SportsClubError
-from sportsclub.facilities import Reservation
+from sportsclub.facilities import Hall, Reservation
 from sportsclub.finance import Payment
 from sportsclub.health import MedicalCertificate
 from sportsclub.people import EmergencyContact, Member
@@ -78,7 +78,7 @@ class ClubConsole:
             self.commands[choice][1]()
         except SportsClubError as error:
             self.write(f"Ошибка: {error}")
-        except ValueError:
+        except (ValueError, ArithmeticError):
             self.write("Некорректный ввод")
 
     def ask_member(self) -> Member:
@@ -113,9 +113,34 @@ class ClubConsole:
         member.deposit(Decimal(self.read("Сумма: ")))
         self.write(f"Баланс: {member.wallet_balance}")
 
+    def pick_name(self, options: list[str], prompt: str) -> str:
+        answer = self.read(prompt).strip()
+        if answer.isdigit() and 1 <= int(answer) <= len(options):
+            return options[int(answer) - 1]
+        return answer
+
+    def choose_plan(self) -> str:
+        plans = self.context.club.plans
+        for index, name in enumerate(plans, start=1):
+            self.write(f"{index}. {name} — {plans[name].monthly_price} в месяц")
+        return self.pick_name(list(plans), "Номер или название тарифа: ")
+
+    def choose_hall(self) -> Hall:
+        halls = self.context.club.halls
+        for index, hall in enumerate(halls, start=1):
+            self.write(f"{index}. {hall.name} (вместимость {hall.capacity})")
+        name = self.pick_name([hall.name for hall in halls], "Номер или название зала: ")
+        return self.context.club.find_hall(name)
+
+    def choose_equipment(self) -> str:
+        names = list(dict.fromkeys(item.name for item in self.context.inventory.items))
+        for index, name in enumerate(names, start=1):
+            self.write(f"{index}. {name}")
+        return self.pick_name(names, "Номер или название инвентаря: ")
+
     def buy_membership(self) -> None:
         member_id = self.ask_member().member_id
-        plan_name = self.read("Название тарифа: ")
+        plan_name = self.choose_plan()
         months = int(self.read("Количество месяцев: "))
         membership = self.context.club.sell_membership(member_id, plan_name, self.clock().date(), months)
         self.write(f"Абонемент действует до {membership.end_date}")
@@ -136,7 +161,7 @@ class ClubConsole:
         self.write(f"{member.full_name()} отмечен, вход в {visit.entered_at:%H:%M}")
 
     def book_hall(self) -> None:
-        hall = self.context.club.find_hall(self.read("Название зала: "))
+        hall = self.choose_hall()
         start = datetime.strptime(self.read("Начало (ГГГГ-ММ-ДД ЧЧ:ММ): "), DATETIME_FORMAT)
         minutes = int(self.read("Длительность в минутах: "))
         reservation = Reservation(
@@ -159,7 +184,7 @@ class ClubConsole:
 
     def rent_equipment(self) -> None:
         now = self.clock()
-        name = self.read("Название инвентаря: ")
+        name = self.choose_equipment()
         rental = self.context.inventory.rent(name, self.ask_member(), now, now + timedelta(days=DEFAULT_RENTAL_DAYS))
         self.write(f"Выдано: {rental.equipment.name}, вернуть до {rental.due_at:%d.%m %H:%M}")
 
