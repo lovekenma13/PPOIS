@@ -2,17 +2,17 @@ name: Python CI
 
 on:
   push:
-    branches: ["main", "lab2-sportsclub"]
-    tags: ["Lab2"]
-    paths: ["lab2/**", ".github/workflows/python.yml"]
+    branches: ["main", "lab2-sportsclub", "lab3-bank"]
+    tags: ["Lab2", "Lab3"]
   pull_request:
     branches: ["main"]
-    paths: ["lab2/**", ".github/workflows/python.yml"]
+    paths: ["lab2/**", "lab3/**", ".github/workflows/python.yml"]
   workflow_dispatch:
 
 jobs:
   lab2:
     name: Lab2 (Python ${{ matrix.python-version }}) lint, test & coverage
+    if: ${{ !startsWith(github.ref, 'refs/tags/Lab3') }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -93,3 +93,87 @@ jobs:
             automated unit tests with 100% code coverage, and CI/CD automation
             using GitHub Actions and Ruff.
           files: dist/sportsclub-demo.exe
+
+  lab3:
+    name: Lab3 (Python ${{ matrix.python-version }}) lint, test & coverage
+    if: ${{ !startsWith(github.ref, 'refs/tags/Lab2') }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    defaults:
+      run:
+        working-directory: lab3
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "coverage[toml]"
+
+      - name: Run Linter (ruff)
+        run: ruff check .
+
+      - name: Run tests with coverage (unittest, minimum 90%)
+        run: |
+          coverage run -m unittest discover -v
+          coverage report --fail-under=90
+
+  build-exe-lab3:
+    name: Lab3 (Python) build Windows executable
+    needs: lab3
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: lab3
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build executable
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --onefile --name bank-demo --paths . banksystem_cli/__main__.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab3-executable
+          path: lab3/dist/bank-demo.exe
+
+  release-lab3:
+    name: Lab3 (Python) publish release
+    needs: build-exe-lab3
+    if: startsWith(github.ref, 'refs/tags/Lab3')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download executable
+        uses: actions/download-artifact@v4
+        with:
+          name: lab3-executable
+          path: dist
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Laboratory work №3
+          body: |
+            A Python-based object-oriented banking system.
+            The project covers customers, accounts, transfers with currency conversion,
+            cards and ATMs, loans, deposits, branches and fraud detection
+            through a console interface. It includes 53 domain classes,
+            custom exception handling, automated unit tests with 100% code coverage,
+            and CI/CD automation using GitHub Actions and Ruff.
+          files: dist/bank-demo.exe

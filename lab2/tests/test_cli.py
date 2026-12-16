@@ -35,6 +35,9 @@ class MenuTests(ConsoleTestCase):
     def test_invalid_number_is_reported(self):
         self.assertIn("Некорректный ввод", self.run_console("3", "abc", "0"))
 
+    def test_invalid_amount_is_reported(self):
+        self.assertIn("Некорректный ввод", self.run_console("3", "1", "abc", "0"))
+
     def test_domain_errors_are_reported(self):
         self.assertIn("Ошибка:", self.run_console("3", "99", "0"))
 
@@ -70,6 +73,14 @@ class MemberCommandsTests(ConsoleTestCase):
         self.assertIn("Абонемент действует до", text)
         self.assertTrue(self.context.club.find_member(2).has_active_membership(NOW.date()))
 
+    def test_buy_membership_by_plan_number(self):
+        text = self.run_console("4", "2", "2", "1", "0")
+        self.assertIn("1. Стандарт", text)
+        self.assertEqual(self.context.club.find_member(2).membership.plan.name, "Бассейн 8")
+
+    def test_buy_membership_with_unknown_plan_number_is_reported(self):
+        self.assertIn("Тариф не найден: 9", self.run_console("4", "2", "9", "1", "0"))
+
     def test_submit_certificate_enables_check_in(self):
         text = self.run_console("5", "2", "Доктор Иванов", "0")
         self.assertIn("Справка действует до", text)
@@ -91,6 +102,15 @@ class ServiceCommandsTests(ConsoleTestCase):
         self.assertIn("Зал забронирован", text)
         self.assertEqual(len(self.context.calendars["Тренажёрный зал"].reservations), 1)
 
+    def test_book_hall_shows_hall_names_and_accepts_number(self):
+        text = self.run_console("7", "2", BOOKING_START, "60", "1", "5", "0")
+        self.assertIn("1. Тренажёрный зал", text)
+        self.assertIn("2. Бассейн", text)
+        self.assertEqual(len(self.context.calendars["Бассейн"].reservations), 1)
+
+    def test_book_hall_with_unknown_hall_is_reported(self):
+        self.assertIn("Зал не найден", self.run_console("7", "9", "0"))
+
     def test_book_hall_rejects_overlap(self):
         self.run_console("7", "Тренажёрный зал", BOOKING_START, "60", "1", "5", "0")
         text = self.run_console("7", "Тренажёрный зал", BOOKING_START, "60", "1", "5", "0")
@@ -104,6 +124,11 @@ class ServiceCommandsTests(ConsoleTestCase):
     def test_rent_equipment_gives_item(self):
         text = self.run_console("9", "Гантели", "1", "0")
         self.assertIn("Выдано: Гантели", text)
+
+    def test_rent_equipment_shows_names_and_accepts_number(self):
+        text = self.run_console("9", "2", "1", "0")
+        self.assertIn("1. Гантели", text)
+        self.assertIn("Выдано: Коврик", text)
 
     def test_rent_unknown_equipment_fails(self):
         self.assertIn("Ошибка:", self.run_console("9", "Штанга", "1", "0"))
