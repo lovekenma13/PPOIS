@@ -35,6 +35,11 @@ jobs:
           mkdir -p site/lab3
           cp -r docs/lab3/. site/lab3/
 
+      - name: Copy lab4 documentation (pdoc)
+        run: |
+          mkdir -p site/lab4
+          cp -r docs/lab4/. site/lab4/
+
       - name: Copy lab1 documentation (Doxygen)
         run: |
           mkdir -p site/lab1

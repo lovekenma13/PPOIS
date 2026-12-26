@@ -129,8 +129,22 @@ Workflow `.github/workflows/lab4-ci.yml` (в корне репозитория):
 
 1. **test** — `pytest` на Python 3.10 и 3.12, падает при покрытии ниже 90 %;
 2. **lint** — `flake8`;
-3. **build** — `python -m build`, проверка установки wheel в чистое окружение и запуска `lab4`, загрузка
-   артефакта;
-4. **release** — только для тега `lab4-v*`: публикует wheel и sdist в Releases.
+3. **build** — `python -m build`, проверка установки wheel в чистое окружение и запуска `lab4`;
+4. **build-exe** — сборка `lab4-demo.exe` для Windows (PyInstaller);
+5. **release** — только для тега `Lab4`: публикует exe, wheel и sdist в Releases.
 
-Релиз: `git tag lab4-v1.0.0 && git push origin lab4-v1.0.0` (после слияния Pull Request в `main`).
+Релиз (после слияния Pull Request в `main`):
+
+```bash
+git checkout main && git pull
+git tag Lab4 && git push origin Lab4
+```
+
+## Документация
+
+Документация API (pdoc): <https://lovekenma13.github.io/PPOIS/lab4/>. Обновить из папки `lab4`:
+
+```bash
+pip install pdoc
+pdoc -o ../docs/lab4 generic_sorting incidence_graph lab4_cli
+```
