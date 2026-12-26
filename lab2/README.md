@@ -8,7 +8,7 @@
 
 ```bash
 cd lab2
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m sportsclub_cli          # консольное меню
 python -m unittest discover -v    # тесты
