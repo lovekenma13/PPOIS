@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab4-sorting-graph"
+version = "1.0.0"
+description = "Laboratory work No. 4: generic sorting (comb, tournament) and an undirected incidence matrix graph"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+lab4 = "lab4_cli.app:main"
+
+[tool.setuptools.packages.find]
+include = ["generic_sorting*", "incidence_graph*", "lab4_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=generic_sorting --cov=incidence_graph --cov=lab4_cli --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+branch = true
