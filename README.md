@@ -9,7 +9,8 @@ Laboratory works for the PPOIS (Object-Oriented Design and Programming) course.
 | 1 | C++ | [Set](lab1/Set), [Vector](lab1/Vector) | [Set](https://lovekenma13.github.io/PPOIS/lab1/Set/), [Vector](https://lovekenma13.github.io/PPOIS/lab1/Vector/) |
 | 2 | Python | [Sports club](lab2) (`sportsclub`, `sportsclub_cli`) | [README](lab2/README.md), [pdoc](https://lovekenma13.github.io/PPOIS/lab2/) |
 | 3 | Python | [Banking system](lab3) (`banksystem`, `banksystem_cli`) | [README](lab3/README.md), [pdoc](https://lovekenma13.github.io/PPOIS/lab3/) |
-| 4 | Python | [Generic sorting & Incidence graph](lab4) (`generic_sorting`, `incidence_graph`, `lab4_cli`) | [README](lab4/README.md) |
+| 4 | Python | [Generic sorting & Incidence graph](lab4) (`generic_sorting`, `incidence_graph`, `lab4_cli`) | [README](lab4/README.md), [pdoc](https://github.io) |
+
 
 ## Requirements
 
@@ -66,6 +67,7 @@ Generated with [Doxygen](https://www.doxygen.nl/) and [pdoc](https://pdoc.dev/) 
 - Lab 1 — [Set](https://lovekenma13.github.io/PPOIS/lab1/Set/), [Vector](https://lovekenma13.github.io/PPOIS/lab1/Vector/)
 - Lab 2 — [Sports club](https://lovekenma13.github.io/PPOIS/lab2/)
 - Lab 3 — [Banking system](https://lovekenma13.github.io/PPOIS/lab3/)
+- - Lab 4 — [Generic sorting & Incidence graph](https://github.io)
 
 Landing page: <https://lovekenma13.github.io/PPOIS/>
 
@@ -76,7 +78,7 @@ Landing page: <https://lovekenma13.github.io/PPOIS/>
 | 1 | [Laboratory work №1](https://github.com/lovekenma13/PPOIS/releases/tag/Lab1) (`*.exe`) |
 | 2 | [Laboratory work №2](https://github.com/lovekenma13/PPOIS/releases/tag/Lab2) (`*.exe`) |
 | 3 | [Laboratory work №3](https://github.com/lovekenma13/PPOIS/releases/tag/Lab3) (`*.exe`) |
-| 4 | [Laboratory work No. 4](https://github.com) (`*.whl`, `*.tar.gz`) |
+| 4 | [Laboratory work №4](https://github.com/lovekenma13/PPOIS/releases/tag/Lab4)) (`*.whl`, `*.tar.gz`) |
 
 A release is created automatically when a tag `Lab1`, `Lab2`, `Lab3` or `lab4-v*` (e.g. `lab4-v1.0.0`) is pushed.
 
