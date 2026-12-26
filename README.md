@@ -20,7 +20,7 @@ Laboratory works for the PPOIS (Object-Oriented Design and Programming) course.
 - `unittest` and `coverage` (`lab2`, `lab3`), `pytest` and `pytest-cov` (`lab4`) — unit tests and code coverage checks (requirement: ≥ 90%)
 - `ruff` (`lab2`, `lab3`), `flake8` (`lab4`) — linting and static code quality checks
 - `pdoc` — Python documentation (optional)
-- PyInstaller — building the Windows executable (used by CI)
+- PyInstaller — building the Windows executables (used by CI); `build` — wheel and sdist for `lab4`
 
 ## Quick start
 
